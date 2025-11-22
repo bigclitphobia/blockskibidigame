@@ -6,47 +6,39 @@ const UnityGameFrame = () => {
   const [loadingProgress, setLoadingProgress] = useState(0);
   const unityInstanceRef = useRef(null);
 
-  useEffect(() => {
-    // Simulate loading progress
-    const interval = setInterval(() => {
-      setLoadingProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        return prev + 10;
-      });
-    }, 200);
+  // R2 Bucket URL - set this in your .env file
+  const UNITY_BUILD_URL = import.meta.env.VITE_UNITY_BUILD_URL || 'https://your-r2-bucket.r2.dev';
 
+  useEffect(() => {
     const script = document.createElement('script');
-    script.src = '/Build/Game.loader.js';
+    script.src = `${UNITY_BUILD_URL}/Build/Game.loader.js`;
     
     script.onload = () => {
       const canvas = document.querySelector("#unity-canvas");
       
       createUnityInstance(canvas, {
-        dataUrl: "/Build/Game.data",
-        frameworkUrl: "/Build/Game.framework.js",
-        codeUrl: "/Build/Game.wasm",
-        streamingAssetsUrl: "StreamingAssets",
+        dataUrl: `${UNITY_BUILD_URL}/Build/Game.data`,
+        frameworkUrl: `${UNITY_BUILD_URL}/Build/Game.framework.js`,
+        codeUrl: `${UNITY_BUILD_URL}/Build/Game.wasm`,
+        streamingAssetsUrl: `${UNITY_BUILD_URL}/StreamingAssets`,
         companyName: "BIG BLOCK CREW",
         productName: "BLOCK SKIBIDI",
         productVersion: "1.0.5",
+      }, (progress) => {
+        setLoadingProgress(Math.round(progress * 100));
       }).then((unityInstance) => {
         unityInstanceRef.current = unityInstance;
         setIsLoading(false);
-        clearInterval(interval);
+        console.log("✅ Unity loaded from R2!");
       }).catch((error) => {
-        console.error("Unity loading error:", error);
+        console.error("❌ Unity loading error:", error);
         setIsLoading(false);
-        clearInterval(interval);
       });
     };
 
     script.onerror = () => {
-      console.error("Failed to load Unity loader");
+      console.error("❌ Failed to load Unity loader from R2");
       setIsLoading(false);
-      clearInterval(interval);
     };
 
     document.body.appendChild(script);
@@ -58,9 +50,8 @@ const UnityGameFrame = () => {
       if (document.body.contains(script)) {
         document.body.removeChild(script);
       }
-      clearInterval(interval);
     };
-  }, []);
+  }, [UNITY_BUILD_URL]);
 
   return (
     <div className="relative rounded-xl overflow-hidden bg-minecraft-coal">
