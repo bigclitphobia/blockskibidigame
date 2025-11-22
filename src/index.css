@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-minecraft-darker text-white font-pixel;
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        transparent 1px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.1) 3px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        transparent 1px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.1) 3px
+      );
+    background-size: 3px 3px;
+  }
+
+  * {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+}
+
+@layer components {
+  /* Minecraft Button Styles */
+  .btn-minecraft {
+    @apply px-6 py-3 border-4 border-black relative overflow-hidden;
+    @apply transform transition-all duration-150 active:translate-y-1;
+    @apply shadow-pixel hover:shadow-pixel-lg;
+    background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0.2) 100%);
+  }
+
+  .btn-minecraft::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-150;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-minecraft:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-primary {
+    @apply btn-minecraft bg-minecraft-emerald;
+  }
+
+  .btn-secondary {
+    @apply btn-minecraft bg-minecraft-gold;
+  }
+
+  .btn-danger {
+    @apply btn-minecraft bg-minecraft-redstone;
+  }
+
+  /* Minecraft Panel Styles */
+  .panel-minecraft {
+    @apply border-4 border-black bg-minecraft-stone relative;
+    @apply shadow-pixel-lg;
+    background: 
+      linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgba(0,0,0,0.2) 100%),
+      repeating-linear-gradient(0deg, transparent 0px, rgba(0,0,0,0.1) 4px, transparent 8px);
+  }
+
+  .panel-wood {
+    @apply panel-minecraft bg-minecraft-wood;
+  }
+
+  .panel-stone {
+    @apply panel-minecraft bg-minecraft-stone;
+  }
+
+  .panel-dark {
+    @apply panel-minecraft bg-minecraft-dark;
+  }
+
+  /* Input Styles */
+  .input-minecraft {
+    @apply border-4 border-black bg-minecraft-darker px-4 py-2;
+    @apply focus:outline-none focus:border-minecraft-emerald;
+    @apply shadow-pixel;
+  }
+
+  /* Chat Bubble */
+  .chat-bubble {
+    @apply bg-minecraft-dark border-2 border-black rounded-lg px-4 py-2;
+    @apply shadow-pixel relative;
+  }
+
+  .chat-bubble::before {
+    content: '';
+    @apply absolute left-0 top-1/2 transform -translate-x-full -translate-y-1/2;
+    @apply border-8 border-transparent border-r-black;
+  }
+
+  /* Scrollbar Styles */
+  .scrollbar-minecraft::-webkit-scrollbar {
+    width: 16px;
+  }
+
+  .scrollbar-minecraft::-webkit-scrollbar-track {
+    @apply bg-minecraft-darker border-2 border-black;
+  }
+
+  .scrollbar-minecraft::-webkit-scrollbar-thumb {
+    @apply bg-minecraft-stone border-2 border-black;
+  }
+
+  .scrollbar-minecraft::-webkit-scrollbar-thumb:hover {
+    @apply bg-minecraft-iron;
+  }
+
+  /* Particle Effect */
+  .particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(80, 200, 120, 0.6);
+    animation: rise 3s ease-in infinite;
+  }
+
+  @keyframes rise {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100px) scale(0.5);
+      opacity: 0;
+    }
+  }
+
+  /* Stat Bar */
+  .stat-bar {
+    @apply h-4 bg-minecraft-darker border-2 border-black relative overflow-hidden;
+  }
+
+  .stat-bar-fill {
+    @apply h-full bg-minecraft-emerald relative;
+    background: 
+      linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 50%, rgba(0,0,0,0.3) 100%),
+      repeating-linear-gradient(90deg, transparent 0px, rgba(0,0,0,0.1) 2px, transparent 4px);
+  }
+
+  /* Hotbar Style */
+  .hotbar-slot {
+    @apply w-12 h-12 border-2 border-black bg-minecraft-darker;
+    @apply flex items-center justify-center relative;
+    @apply transition-all duration-150;
+    box-shadow: inset -2px -2px 0px rgba(0,0,0,0.5), inset 2px 2px 0px rgba(255,255,255,0.2);
+  }
+
+  .hotbar-slot:hover {
+    @apply border-minecraft-emerald;
+    box-shadow: 0 0 10px rgba(80, 200, 120, 0.5);
+  }
+
+  /* Torch Flicker Effect */
+  .torch {
+    @apply w-4 h-6 bg-minecraft-lava;
+    animation: flicker 1.5s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.8);
+  }
+}
+
+@layer utilities {
+  .text-shadow-pixel {
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+}
